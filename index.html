@@ -748,12 +748,223 @@
   @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
   .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ═══════════════════════════════════════
+     HAMBURGER MENU
+  ═══════════════════════════════════════ */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 200;
+    background: none;
+    border: none;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--b300);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* Mobile nav drawer */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(6,13,31,0.98);
+    backdrop-filter: blur(24px);
+    z-index: 150;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .mobile-nav.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .mobile-nav ul { list-style: none; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .mobile-nav ul a {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 2px;
+    color: var(--white); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .mobile-nav ul a:hover { color: var(--b300); }
+  .mobile-nav .mobile-nav-cta {
+    display: flex; flex-direction: column; gap: 12px;
+    width: 240px;
+  }
+  .mobile-nav .mobile-nav-cta button {
+    width: 100%; padding: 14px; font-size: 15px;
+    border-radius: 8px; cursor: pointer;
+  }
+
+  /* ═══════════════════════════════════════
+     TABLET — max 1024px
+  ═══════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    nav { padding: 18px 32px; }
+
+    .hero { padding: 120px 32px 70px; }
+
+    .how-grid { grid-template-columns: 1fr; gap: 48px; }
+    .app-mockup { max-width: 560px; margin: 0 auto; }
+
+    .features-grid { grid-template-columns: 1fr; gap: 2px; }
+    .feature-card:first-child { border-radius: 14px 14px 0 0; }
+    .feature-card:last-child  { border-radius: 0 0 14px 14px; }
+
+    .testimonials-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .testimonials-grid .testimonial-card:last-child { grid-column: 1 / -1; }
+
+    .pricing-grid { grid-template-columns: 1fr; gap: 2px; max-width: 480px; }
+    .pricing-card:first-child { border-radius: 14px 14px 0 0; }
+    .pricing-card:last-child  { border-radius: 0 0 14px 14px; }
+    .pricing-card.featured { border-radius: 0; margin-top: 0; }
+
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-brand { grid-column: 1 / -1; }
+
+    .logos-row { gap: 32px; }
+  }
+
+  /* ═══════════════════════════════════════
+     MOBILE — max 768px
+  ═══════════════════════════════════════ */
+  @media (max-width: 768px) {
+    /* hide cursor on touch */
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+
+    /* nav */
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .mobile-nav { display: flex; }
+
+    /* hero */
+    .hero {
+      padding: 110px 20px 60px;
+      min-height: 100svh;
+    }
+    .hero-headline { font-size: clamp(56px, 18vw, 90px); margin-bottom: 20px; }
+    .hero-sub { font-size: 15px; margin-bottom: 32px; }
+    .hero-actions { flex-direction: column; gap: 12px; width: 100%; }
+    .btn-hero  { width: 100%; padding: 15px 24px; font-size: 14px; justify-content: center; }
+    .btn-watch { width: 100%; padding: 14px 24px; justify-content: center; }
+    .hero-stats { gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .stat-num { font-size: 28px; }
+    .stat-divider { display: none; }
+
+    /* orbs — scale down */
+    .orb1 { width: 320px; height: 320px; top: -100px; }
+    .orb2 { width: 200px; height: 200px; }
+    .orb3 { width: 180px; height: 180px; }
+
+    /* prompt bar */
+    .prompt-section { padding: 0 20px 80px; }
+    .prompt-bar {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 16px;
+      gap: 12px;
+      border-radius: 12px;
+    }
+    .prompt-icon { display: none; }
+    .prompt-input { font-size: 14px; }
+    .prompt-actions { flex-direction: column; gap: 8px; }
+    .prompt-tag { display: none; }
+    .btn-generate { width: 100%; justify-content: center; padding: 13px; }
+
+    /* logos */
+    .logos-section { padding: 60px 20px 70px; }
+    .logos-row { gap: 20px; }
+    .logo-item { font-size: 13px; }
+
+    /* features */
+    .features-section { padding: 70px 20px; }
+    .section-heading { font-size: clamp(36px, 10vw, 52px); }
+    .features-grid { grid-template-columns: 1fr; }
+    .feature-card { padding: 32px 24px; }
+    .feature-card:first-child { border-radius: 14px 14px 0 0; }
+    .feature-card:last-child  { border-radius: 0 0 14px 14px; }
+
+    /* how it works */
+    .how-section { padding: 70px 20px; }
+    .how-section::before { font-size: 160px; right: -20px; opacity: 0.5; }
+    .how-grid { grid-template-columns: 1fr; gap: 40px; }
+    .app-mockup { width: 100%; }
+    .mock-preview-cards { grid-template-columns: 1fr 1fr; }
+
+    /* testimonials */
+    .testimonials-section { padding: 70px 20px; }
+    .testimonials-grid { grid-template-columns: 1fr; gap: 16px; }
+    .testimonials-grid .testimonial-card:last-child { grid-column: auto; }
+
+    /* pricing */
+    .pricing-section { padding: 70px 20px; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 100%; }
+    .pricing-card { padding: 32px 24px; }
+    .pricing-card:first-child { border-radius: 14px 14px 0 0; }
+    .pricing-card:last-child  { border-radius: 0 0 14px 14px; }
+    .pricing-card.featured { border-radius: 0; margin-top: 0; border-top: 2px solid var(--b500); }
+
+    /* cta */
+    .cta-section { padding: 80px 20px; }
+    .cta-headline { font-size: clamp(42px, 14vw, 70px); }
+    .cta-sub { font-size: 15px; }
+    .cta-section .btn-hero { padding: 16px 32px; font-size: 14px; }
+
+    /* footer */
+    footer { padding: 48px 20px 32px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-brand { grid-column: 1 / -1; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  /* ═══════════════════════════════════════
+     SMALL PHONES — max 390px
+  ═══════════════════════════════════════ */
+  @media (max-width: 390px) {
+    .hero-headline { font-size: 52px; }
+    .hero-stats { gap: 14px; }
+    .stat-num { font-size: 24px; }
+    .mock-preview-cards { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#" onclick="closeMobileNav()">Product</a></li>
+    <li><a href="#" onclick="closeMobileNav()">Templates</a></li>
+    <li><a href="#" onclick="closeMobileNav()">Docs</a></li>
+    <li><a href="#" onclick="closeMobileNav()">Pricing</a></li>
+    <li><a href="#" onclick="closeMobileNav()">Blog</a></li>
+  </ul>
+  <div class="mobile-nav-cta">
+    <button class="btn-ghost" onclick="closeMobileNav()">Sign In</button>
+    <button class="btn-primary" onclick="closeMobileNav()">Start Building →</button>
+  </div>
+</div>
 
 <!-- NAV -->
 <nav>
@@ -772,6 +983,9 @@
     <button class="btn-ghost">Sign In</button>
     <button class="btn-primary">Start Building →</button>
   </div>
+  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- HERO -->
@@ -1109,9 +1323,29 @@
 </footer>
 
 <script>
-  // Custom cursor
+  // Mobile nav
+  function toggleMobileNav() {
+    const nav = document.getElementById('mobileNav');
+    const burger = document.getElementById('hamburger');
+    nav.classList.toggle('open');
+    burger.classList.toggle('open');
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Custom cursor — desktop only
+  const isTouchDevice = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
   const cursor = document.getElementById('cursor');
   const ring   = document.getElementById('cursorRing');
+  if (isTouchDevice) {
+    cursor.style.display = 'none';
+    ring.style.display = 'none';
+    document.body.style.cursor = 'auto';
+  }
   let mx=0,my=0,rx=0,ry=0;
   document.addEventListener('mousemove',(e)=>{
     mx=e.clientX; my=e.clientY;
